@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.local.qwen4flash-server</string>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/admin/projects/qwen4-m1-engine/qwen4flash</string>
+		<string>--serve</string>
+		<string>--host</string>
+		<string>127.0.0.1</string>
+		<string>--port</string>
+		<string>8081</string>
+		<string>--ctx</string>
+		<string>131072</string>
+		<string>--model</string>
+		<string>/Users/admin/.mlx-serve/models/ddalcu/Qwen4-35B-A3B-MLX-Serve-8bit</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/Users/admin/projects/qwen4-m1-engine</string>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/Users/admin</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>5</integer>
+	<key>StandardOutPath</key>
+	<string>/Users/admin/Library/Logs/qwen4flash-server.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/admin/Library/Logs/qwen4flash-server.err.log</string>
+</dict>
+</plist>
