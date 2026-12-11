@@ -492,7 +492,7 @@ class HttpServer {
         bool stream = get_bool("stream", false);
         int max_tokens = get_int("max_tokens", get_int("max_completion_tokens", 4096));
         if (max_tokens < 1) max_tokens = 1;
-        if (max_tokens > 32768) max_tokens = 32768;
+        if (max_tokens > 128000) max_tokens = 128000;
 
         SamplingParams sampling = parse_sampling(req);
         std::vector<std::string> stops = parse_stops(req);
