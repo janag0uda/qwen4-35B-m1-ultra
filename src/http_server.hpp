@@ -8,6 +8,7 @@
 #include <csignal>
 #include <cstdio>
 #include <cstring>
+#include <fstream>
 #include <mutex>
 #include <netinet/in.h>
 #include <netinet/tcp.h>
@@ -258,6 +259,23 @@ class HttpServer {
         oss << "HTTP/1.1 " << code << " " << status_text << "\r\n"
             << cors_headers()
             << "Content-Type: application/json; charset=utf-8\r\n"
+            << "Content-Length: " << body.size() << "\r\n"
+            << "Connection: close\r\n\r\n"
+            << body;
+        send_str(fd, oss.str());
+    }
+
+    void send_html_file(int fd, const std::string& path) {
+        std::ifstream f(path, std::ios::binary);
+        if (!f) {
+            send_json(fd, 404, "Not Found", "{\"error\":\"showcase.html not found\"}");
+            return;
+        }
+        std::string body((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+        std::ostringstream oss;
+        oss << "HTTP/1.1 200 OK\r\n"
+            << cors_headers()
+            << "Content-Type: text/html; charset=utf-8\r\n"
             << "Content-Length: " << body.size() << "\r\n"
             << "Connection: close\r\n\r\n"
             << body;
@@ -962,6 +980,8 @@ class HttpServer {
         if (method == "OPTIONS") {
             std::string resp = "HTTP/1.1 204 No Content\r\n" + cors_headers() + "Connection: close\r\n\r\n";
             send_str(fd, resp);
+        } else if (method == "GET" && (path == "/" || path == "/showcase" || path == "/showcase.html")) {
+            send_html_file(fd, "showcase.html");
         } else if (method == "GET" && path == "/health") {
             handle_health(fd);
         } else if (method == "GET" && (path == "/v1/models" || path == "/models")) {

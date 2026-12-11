@@ -1,0 +1,33 @@
+{
+  "hardware": {
+    "machine": "Apple Mac Studio M1 Ultra (Mac13,2)",
+    "gpu": "Apple M1 Ultra (48-core GPU, Family 7, Metal 3.0)",
+    "memory_gb": 128,
+    "measured_metal_stream_gb_s": 736.6,
+    "measured_q8_gemv_peak_gb_s": 734.8,
+    "measured_amx_64x64_tflops": 9.60
+  },
+  "model": {
+    "name": "ddalcu/Qwen4-35B-A3B-MLX-Serve-8bit",
+    "core_weights_gb": 37.25,
+    "ple_tables_gb": 21.76,
+    "kv_128k_gb": 3.04
+  },
+  "head_to_head": {
+    "chat_256_steady_decode_tok_s": { "qwen4flash": 102.07, "mlx_serve": 80.51, "speedup_pct": 26.8 },
+    "long_prefill_1400_tok_s":      { "qwen4flash": 1036.4, "mlx_serve": 928.3, "speedup_pct": 11.6 },
+    "long_ctx_decode_1400_tok_s":   { "qwen4flash_warm": 92.07, "qwen4flash_cold": 77.42, "mlx_serve": 76.02, "speedup_pct": 21.1 },
+    "greedy_oracle1_64t_tok_s":     { "qwen4flash": 97.78, "mlx_serve": 59.6, "speedup_pct": 64.1 },
+    "greedy_oracle2_128t_tok_s":    { "qwen4flash_warm": 98.63, "qwen4flash_cold": 79.92, "mlx_serve": 60.02, "speedup_pct": 64.3 },
+    "core_ram_gb":                  { "qwen4flash": 37.25, "mlx_serve": 59.0, "savings_pct": -36.9 }
+  },
+  "roofai_eval": {
+    "xhigh_90k_sustained_tok_s": 73.4,
+    "xhigh_90k_wall_min": 20.4,
+    "high_roofai_tok_s": 83.3,
+    "high_roofai_wall_min": 3.1,
+    "high_roofai_score": "9/11",
+    "focused_coding_24k": "1/6 (sqlite-import-s17 PASS)",
+    "memory_strict_usable": "7/8 strict / 8/8 usable"
+  }
+}
