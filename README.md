@@ -4,8 +4,8 @@ A custom, zero-dependency C++20 / Objective-C++ / Metal 3.0 inference engine bui
 
 [![Qwen4Flash vs mlx-serve Dashboard Demo](assets/demo.gif)](assets/demo.mp4)
 
-> Click the animation above to watch the full 1440×864 30fps recording ([`assets/demo.mp4`](assets/demo.mp4)), or open the interactive dark-mode dashboard directly in your browser:
-> - **[`showcase.html`](showcase.html)** — Zero-scroll interactive comparison dashboard (`Qwen4Flash` vs `mlx-serve`, live `:8081/health` telemetry, animated 1,000-token race, PLE memory bubbles, and peak-BW token stream)
+> Click the animation above to watch the full 1440×810 30fps recording ([`assets/demo.mp4`](assets/demo.mp4)), or open the interactive editorial spec sheet directly in your browser:
+> - **[`showcase.html`](showcase.html)** — Zero-scroll 16:9 Swiss/Braun comparison showcase (`Qwen4Flash` vs `mlx-serve`, live `:8081/health` telemetry, synchronized 1,000-token drag-strip chronometer, M1 Ultra Q8 GEMV roofline gauge, stacked unified memory breakdown, and live side-by-side LIS output race)
 
 ---
 
